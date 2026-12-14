@@ -1,0 +1,54 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+PyLearn: a desktop app for learning Python, built with Flet and SQLite. UI strings and code comments are in Russian; the quiz questions are in Ukrainian.
+
+## Commands
+
+Run everything from the project root: `base.users`, `parts/tests.module1` and the icon paths are relative to the working directory.
+
+```bash
+pip install 'flet[all]==0.25.2' romanify   # see the version note below
+python3 main.py              # run the app
+python3 basecheck.py         # print all quiz questions (despite the name, not the users DB)
+cd parts && python3 test_manager.py   # manual smoke check of random question selection
+```
+
+There is no build step, linter or test suite, and no requirements file.
+
+**`test.py` is not a test.** It runs `DROP TABLE users` on `base.users` as soon as it is executed or imported. Never run it, including through test discovery.
+
+**Flet version** is not pinned. The code uses a late-2024 pre-1.0 API (`ft.colors`, `ft.icons`, `ft.ImageFit`, `ft.app`, `page.dialog = ...`), so current Flet releases are unlikely to run it. With 0.25.2 the app's modules import cleanly on Python 3.9 (GUI not exercised); the IDE config names Python 3.12.
+
+## Architecture
+
+### Navigation
+
+There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `login.open_main_window` enlarges it to 1200×800. Theme and window sizes shared helpers live in `parts/window.py`. The initial window size is set once in `main.py`; screens must not resize or lock the window. All buttons are `parts/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.ElevatedButton`. Screens call each other directly:
+
+`main.py` → `login.login_page` (⇄ `registration.registration_page`) → `main_window.UserPage` (NavigationRail) → `questline.quest` (module picker) → `Module_1.Module_1_Info.InfoPage` (lesson pages 1–5) → `Module_1.Module_1_Tasks.TaskPage` (quiz and code exercise)
+
+The logged-in user is identified only by the `name` string passed from screen to screen.
+
+In `Module_1_Info.Changer`, `number` selects the button type: 1–5 are lesson pages, `101` returns to the module picker, `111` opens the exercises.
+
+### Imports
+
+- The screen modules import each other in cycles (`main_window` ↔ `questline` ↔ `Module_1_Info`, `login` ↔ `registration`). Keep `import module` form for back-references.
+- `questline.py` uses `sqlite3`, `ast` and `ProgressBar` without importing them. They arrive through `from Module_1.Module_1_Info import *`, which re-exports the star import of `Module_1_Tasks`.
+
+### Data
+
+- `base.users`: SQLite table `users`, not in git; created on first login or registration by `registration.create_users_table`. Passwords are plain text and `nickname` is not unique. `module{1,2,3}_progress`, `frames` and `background` are list literals stored as TEXT and read with `ast.literal_eval`.
+- `parts/tests.module1`: SQLite table `tests` (question, three answers, correct answer). `parts/test_manager.TestManager` reads and inserts them. `parts/progress_bar.ProgressBar` renders one progress segment (0 grey, 1 yellow, 2 green).
+
+## Current state
+
+Much of the learning loop is not wired up yet: nothing in the app writes progress, modules 2 and 3 are hard-coded as disabled, quiz "Confirm" buttons have no handler, the code input is never evaluated, and the achievements and shop tabs are placeholders.
+
+Known defect:
+
+- `TestManager.get_task` draws from `range(1, len(rows))`, so the last question is never picked, and it assumes ids are contiguous from 1.
