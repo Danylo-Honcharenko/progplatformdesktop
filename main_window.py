@@ -1,11 +1,28 @@
+from dataclasses import dataclass
+from typing import Callable
+
 import flet as ft
 import questline
 
+
+@dataclass
+class MenuItem:
+    label: str
+    icon: str
+    action: Callable[[], None]  # что делать при выборе пункта
+
+
 class UserPage:
-    def __init__(self, page: ft.Page, name: str, selected_index: int):
+    def __init__(self, page: ft.Page, name: str):
         self.page = page
         self.name = name
-        self.selected_index = selected_index
+        # Единственное место, где описаны пункты меню
+        self.items = [
+            MenuItem('Профиль', ft.icons.PERSON, self.show_profile),
+            MenuItem('Достижения', ft.icons.STAR, self.show_achievements),
+            MenuItem('Магазин', ft.icons.SHOP, self.show_shop),
+            MenuItem('Прохождение', ft.icons.MAP_ROUNDED, self.open_quest),
+        ]
         self.setup_page()
 
     def setup_page(self):
@@ -13,24 +30,10 @@ class UserPage:
 
         self.navigation_bar = ft.NavigationRail(
             destinations=[
-                ft.NavigationRailDestination(
-                    icon=ft.icons.PERSON,
-                    label='Профиль',
-                ),
-                ft.NavigationRailDestination(
-                    icon=ft.icons.STAR,
-                    label='Достижения',
-                ),
-                ft.NavigationRailDestination(
-                    icon=ft.icons.SHOP,
-                    label='Магазин',
-                ),
-                ft.NavigationRailDestination(
-                    icon=ft.icons.MAP_ROUNDED,
-                    label='Прохождение',
-                ),
+                ft.NavigationRailDestination(icon=item.icon, label=item.label)
+                for item in self.items
             ],
-            selected_index=self.selected_index,
+            selected_index=0,
             bgcolor=ft.Colors.GREY_100,
             indicator_color=ft.Colors.GREY_300,
             on_change=self.navigate,
@@ -42,60 +45,34 @@ class UserPage:
             border_radius=10,
         )
 
-        content = ft.Row(
-            [
-                nav_container,
-                self.get_content(),
-            ],
-            expand=True,
-        )
-        self.page.add(content)
+        # Область справа от меню, меняется при выборе пункта
+        self.content_area = ft.Column(expand=True)
+
+        self.page.add(ft.Row([nav_container, self.content_area], expand=True))
+        self.items[0].action()
 
     def navigate(self, e):
-        index = self.navigation_bar.selected_index
-        self.page.clean()
-        if index == 0:
-            UserPage(self.page, self.name, selected_index=0)  # Profile
-        elif index == 1:
-            UserPage(self.page, self.name, selected_index=1)  # Achievements
-        elif index == 2:
-            UserPage(self.page, self.name, selected_index=2)  # Shop
-        elif index==3:
-            self.page.clean()
-            questline.quest(self.page,self.name)
+        self.items[self.navigation_bar.selected_index].action()
+
+    def show_content(self, title: str):
+        self.content_area.controls = [ft.Text(title, size=24)]
         self.page.update()
 
-    def get_content(self):
-        # Return the specific content for each page
-        if self.selected_index == 0:
-            return ft.Column(
-                [
-                    ft.Text(f"Профиль пользователя: {self.name}", size=24),
-                ],
-                expand=True,
-            )
-        elif self.selected_index == 1:
-            return ft.Column(
-                [
-                    ft.Text(f"Ачивки пользователя: {self.name}", size=24),
-                ],
-                expand=True,
-            )
-        elif self.selected_index == 2:
-            return ft.Column(
-                [
-                    ft.Text(f"Магазин пользователя: {self.name}", size=24),
-                ],
-                expand=True,
-            )
-        else:
-            return ft.Column(
-                [
-                    ft.Text("Прохождение", size=24),
-                ],
-                expand=True,
-            )
+    def show_profile(self):
+        self.show_content(f"Профиль пользователя: {self.name}")
+
+    def show_achievements(self):
+        self.show_content(f"Ачивки пользователя: {self.name}")
+
+    def show_shop(self):
+        self.show_content(f"Магазин пользователя: {self.name}")
+
+    def open_quest(self):
+        # Отдельный экран без меню. Обращаемся к questline только здесь:
+        # модули импортируют друг друга по кругу
+        questline.quest(self.page, self.name)
+
 
 def start(page: ft.Page, name: str):
     page.clean()
-    UserPage(page, name, selected_index=0)  # Start with the Profile page
+    UserPage(page, name)
