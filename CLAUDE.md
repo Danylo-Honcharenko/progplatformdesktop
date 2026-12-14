@@ -27,7 +27,7 @@ There is no build step, linter or test suite, and no requirements file.
 
 ### Navigation
 
-There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `login.open_main_window` enlarges it to 1200×800 and the logout button (`UserPage.logout`) shrinks it back. Theme and window sizes shared helpers live in `parts/window.py`. The initial window size is set once in `main.py`; screens other than these two must not resize or lock the window. All buttons are `parts/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.ElevatedButton`. Screens call each other directly:
+There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `login.open_main_window` enlarges it to 1200×800 and the logout button (`UserPage.logout`) shrinks it back. Theme and window sizes shared helpers live in `parts/window.py`. Window size and resizability change only through `set_login_window` (fixed size; called from `main.py` and logout) and `set_main_window` (resizable; called after login) in `parts/window.py`; screens must not set them directly. The login window is locked with min/max size, not `window.resizable`: in Flet 0.25.2 `resizable=False` also stops later resizing from code. All buttons are `parts/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.ElevatedButton`. Screens call each other directly:
 
 `main.py` → `login.login_page` (⇄ `registration.registration_page`) → `main_window.UserPage` (side menu) → `questline.quest` (module picker) → `Module_1.Module_1_Info.InfoPage` (lesson pages 1–5) → `Module_1.Module_1_Tasks.TaskPage` (quiz and code exercise)
 
@@ -49,6 +49,7 @@ In `Module_1_Info.Changer`, `number` selects the button type: 1–5 are lesson p
 
 Much of the learning loop is not wired up yet: nothing in the app writes progress, modules 2 and 3 are hard-coded as disabled, quiz "Confirm" buttons have no handler, the code input is never evaluated, and the achievements and shop tabs are placeholders.
 
-Known defect:
+Known defects:
 
 - `TestManager.get_task` draws from `range(1, len(rows))`, so the last question is never picked, and it assumes ids are contiguous from 1.
+- Window locking on macOS with Flet 0.25.2 (`resizable`, `maximizable`): see `doc/known-issues.md`.

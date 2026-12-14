@@ -5,7 +5,7 @@ import flet as ft
 import main_window
 import registration
 from parts.button import Button
-from parts.window import MAIN_HEIGHT, MAIN_WIDTH
+from parts.window import set_main_window
 
 
 def login_page(page: ft.Page):
@@ -17,9 +17,7 @@ def login_page(page: ft.Page):
 
     def open_main_window(name):
         page.clean()
-        page.window.width = MAIN_WIDTH
-        page.window.height = MAIN_HEIGHT
-        page.window.center()
+        set_main_window(page)
         main_window.start(page, name)
 
 
@@ -63,6 +61,7 @@ def login_page(page: ft.Page):
     registration_button = Button("Создать аккаунт", on_click=go_to_registration, width=250, height=48)
     login_form = ft.Column(
         [
+            ft.Text("Вход", size=28, weight=ft.FontWeight.BOLD),
             name_field,
             password_field,
             login_button,

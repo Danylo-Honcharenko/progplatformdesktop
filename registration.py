@@ -70,6 +70,7 @@ def registration_page(page: ft.Page):
 
     registration_form = ft.Column(
         [
+            ft.Text("Регистрация", size=28, weight=ft.FontWeight.BOLD),
             name_field,
             password_field,
             confirm_password_field,

@@ -4,7 +4,7 @@ from typing import Callable
 import flet as ft
 import login
 import questline
-from parts.window import LOGIN_HEIGHT, LOGIN_WIDTH
+from parts.window import set_login_window
 
 
 @dataclass
@@ -113,9 +113,7 @@ class UserPage:
 
     def logout(self):
         self.page.clean()
-        self.page.window.width = LOGIN_WIDTH
-        self.page.window.height = LOGIN_HEIGHT
-        self.page.window.center()
+        set_login_window(self.page)
         login.login_page(self.page)
 
 
