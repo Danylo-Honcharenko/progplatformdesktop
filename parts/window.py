@@ -1,5 +1,7 @@
 import flet as ft
 
+LOGIN_WIDTH = 400
+LOGIN_HEIGHT = 500
 MAIN_WIDTH = 1200
 MAIN_HEIGHT = 800
 

@@ -27,9 +27,9 @@ There is no build step, linter or test suite, and no requirements file.
 
 ### Navigation
 
-There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `login.open_main_window` enlarges it to 1200×800. Theme and window sizes shared helpers live in `parts/window.py`. The initial window size is set once in `main.py`; screens must not resize or lock the window. All buttons are `parts/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.ElevatedButton`. Screens call each other directly:
+There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `login.open_main_window` enlarges it to 1200×800 and the logout button (`UserPage.logout`) shrinks it back. Theme and window sizes shared helpers live in `parts/window.py`. The initial window size is set once in `main.py`; screens other than these two must not resize or lock the window. All buttons are `parts/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.ElevatedButton`. Screens call each other directly:
 
-`main.py` → `login.login_page` (⇄ `registration.registration_page`) → `main_window.UserPage` (NavigationRail) → `questline.quest` (module picker) → `Module_1.Module_1_Info.InfoPage` (lesson pages 1–5) → `Module_1.Module_1_Tasks.TaskPage` (quiz and code exercise)
+`main.py` → `login.login_page` (⇄ `registration.registration_page`) → `main_window.UserPage` (side menu) → `questline.quest` (module picker) → `Module_1.Module_1_Info.InfoPage` (lesson pages 1–5) → `Module_1.Module_1_Tasks.TaskPage` (quiz and code exercise)
 
 The logged-in user is identified only by the `name` string passed from screen to screen.
 
