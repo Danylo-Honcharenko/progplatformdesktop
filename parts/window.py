@@ -40,12 +40,14 @@ def _set_window(page: ft.Page, width: int, height: int, locked: bool):
     window.width = width
     window.height = height
     window.maximizable = not locked
-    # window.resizable = not locked
     window.center()
     page.update()
 
     if locked:
         time.sleep(_APPLY_DELAY)
+        window.resizable = False
         window.min_width = window.max_width = width
         window.min_height = window.max_height = height
         page.update()
+    else:
+        window.resizable = True
