@@ -1,7 +1,7 @@
 import flet as ft
 from parts.button import Button
 import romanify
-import questline
+from navigator import Navigator
 from Module_1.Module_1_Tasks import *
 
 
@@ -16,7 +16,7 @@ class Changer:
         if (self.number == 101):
             return ft.Column(
                 controls=[
-                    Button('to Lobby', on_click=lambda e: questline.quest(self.page, self.name), padding=20),
+                    Button('to Lobby', on_click=lambda e: Navigator(self.page).show_quest(self.name), padding=20),
                 ],
                 alignment=ft.MainAxisAlignment.CENTER,
                 horizontal_alignment=ft.CrossAxisAlignment.END,

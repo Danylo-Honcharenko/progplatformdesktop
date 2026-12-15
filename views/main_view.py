@@ -1,45 +1,41 @@
 from dataclasses import dataclass
-from typing import Callable
 
 import flet as ft
-import questline
-from navigator import Navigator
-from parts.window import set_login_window
 
 
 @dataclass
 class MenuItem:
+    key: str  # по ключу презентер понимает, что открыть
     label: str
     icon: str
-    action: Callable[[], None]  # что делать при выборе пункта
 
 
-class UserPage:
-    def __init__(self, page: ft.Page, name: str):
+MENU = [
+    MenuItem('profile', 'Профиль', ft.icons.PERSON),
+    MenuItem('achievements', 'Достижения', ft.icons.STAR),
+    MenuItem('shop', 'Магазин', ft.icons.SHOP),
+    MenuItem('quest', 'Прохождение', ft.icons.MAP_ROUNDED),
+]
+
+
+class MainView:
+    def __init__(self, page: ft.Page):
         self.page = page
-        self.name = name
-        # Единственное место, где описаны пункты меню
-        self.items = [
-            MenuItem('Профиль', ft.icons.PERSON, self.show_profile),
-            MenuItem('Достижения', ft.icons.STAR, self.show_achievements),
-            MenuItem('Магазин', ft.icons.SHOP, self.show_shop),
-            MenuItem('Прохождение', ft.icons.MAP_ROUNDED, self.open_quest),
-        ]
-        self.setup_page()
+        self.presenter = None  # назначается снаружи
+        self.selected_index = 0
 
-    def setup_page(self):
+    def build(self):
         self.page.title = "PyLearn"
 
-        self.selected_index = 0
         # NavigationRail подсвечивает только иконку, поэтому пункты меню свои
         self.menu_buttons = [
-            self.create_menu_button(item, lambda e, i=index: self.select(i))
-            for index, item in enumerate(self.items)
+            self._menu_button(item, lambda e, i=index: self.select(i))
+            for index, item in enumerate(MENU)
         ]
         # Выход выглядит как пункт меню, но стоит отдельно внизу и не выбирается
-        logout_button = self.create_menu_button(
-            MenuItem('Выйти', ft.icons.LOGOUT, self.logout),
-            lambda e: self.logout(),
+        logout_button = self._menu_button(
+            MenuItem('logout', 'Выйти', ft.icons.LOGOUT),
+            lambda e: self.presenter.on_logout(),
         )
 
         nav_container = ft.Container(
@@ -63,7 +59,7 @@ class UserPage:
         self.page.add(ft.Row([nav_container, self.content_area], expand=True))
         self.select(0)
 
-    def create_menu_button(self, item: MenuItem, on_click):
+    def _menu_button(self, item: MenuItem, on_click):
         return ft.Container(
             content=ft.Column(
                 [
@@ -77,16 +73,16 @@ class UserPage:
             padding=ft.padding.symmetric(vertical=8),
             border_radius=10,
             on_click=on_click,
-            on_hover=self.hover,
+            on_hover=self._hover,
         )
 
     def select(self, index: int):
         self.selected_index = index
         for i, button in enumerate(self.menu_buttons):
             button.bgcolor = ft.Colors.GREY_300 if i == index else None
-        self.items[index].action()
+        self.presenter.on_menu(MENU[index].key)
 
-    def hover(self, e):
+    def _hover(self, e):
         # Выбранный пункт при наведении не меняет цвет
         if e.control is self.menu_buttons[self.selected_index]:
             return
@@ -96,27 +92,3 @@ class UserPage:
     def show_content(self, title: str):
         self.content_area.controls = [ft.Text(title, size=24)]
         self.page.update()
-
-    def show_profile(self):
-        self.show_content(f"Профиль пользователя: {self.name}")
-
-    def show_achievements(self):
-        self.show_content(f"Ачивки пользователя: {self.name}")
-
-    def show_shop(self):
-        self.show_content(f"Магазин пользователя: {self.name}")
-
-    def open_quest(self):
-        # Отдельный экран без меню. Обращаемся к questline только здесь:
-        # модули импортируют друг друга по кругу
-        questline.quest(self.page, self.name)
-
-    def logout(self):
-        self.page.clean()
-        set_login_window(self.page)
-        Navigator(self.page).show_login()
-
-
-def start(page: ft.Page, name: str):
-    page.clean()
-    UserPage(page, name)

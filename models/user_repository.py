@@ -1,3 +1,4 @@
+import ast
 import sqlite3
 from contextlib import closing
 from typing import Optional
@@ -37,3 +38,14 @@ class UserRepository:
             db.execute('INSERT INTO users (nickname, password) VALUES (?, ?)',
                        (nickname, password))
             db.commit()
+
+    def get_progress(self, nickname: str, module: int) -> list:
+        """Прогресс модуля (1-3) как список сегментов: 0 серый, 1 жёлтый, 2 зелёный."""
+        if module not in (1, 2, 3):
+            raise ValueError(f"Нет модуля {module}")
+        with closing(self._connect()) as db:
+            row = db.execute(f'SELECT module{module}_progress FROM users WHERE nickname = ?',
+                             (nickname,)).fetchone()
+        if row is None:
+            raise LookupError(f"Нет пользователя {nickname}")
+        return ast.literal_eval(row[0])
