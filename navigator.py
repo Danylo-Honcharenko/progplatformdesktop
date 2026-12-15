@@ -1,7 +1,7 @@
 import flet as ft
 
 from models.user_repository import UserRepository
-from parts.window import set_login_window, set_main_window
+from components.window import set_login_window, set_main_window
 from presenters.login_presenter import LoginPresenter
 from presenters.main_presenter import MainPresenter
 from presenters.quest_presenter import QuestPresenter

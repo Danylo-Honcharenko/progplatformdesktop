@@ -1,10 +1,10 @@
 import flet as ft
-from parts.button import Button
+from components.button import Button
 import romanify
 import sqlite3
 import ast
-from parts.progress_bar import ProgressBar
-from parts.test_manager import TestManager
+from components.progress_bar import create_progress_bar
+from components.test_manager import TestManager
 
 
 class TaskPage:
@@ -27,20 +27,7 @@ class TaskPage:
             result = ast.literal_eval(cur.fetchone()[0])
             db_user.commit()
             db_user.close()
-            return ft.Container(
-                ft.Row(
-                    controls=[
-                        ProgressBar(result[0], 50, 0).create_part(),
-                        ProgressBar(result[1], 0, 0).create_part(),
-                        ProgressBar(result[2], 0, 0).create_part(),
-                        ProgressBar(result[3], 0, 50).create_part(),
-                    ],
-                    alignment=ft.MainAxisAlignment.CENTER,
-                    spacing=2  # Пробел между контейнерами
-                ),
-                bgcolor=ft.Colors.TRANSPARENT,
-                margin=ft.margin.only(left=370)
-            )
+            return ft.Container(create_progress_bar(result), margin=ft.margin.only(left=370))
 
         task_text = ft.Column(
             controls=[
@@ -59,7 +46,7 @@ class TaskPage:
             used_id = []
             test_text = []
             for i in range(6):
-                temp = TestManager(database="parts/tests.module1", used_id=used_id).get_task()
+                temp = TestManager(database="components/tests.module1", used_id=used_id).get_task()
                 used_id.append(temp[1])
                 test_text.append(temp[0])
             cur_item = 1

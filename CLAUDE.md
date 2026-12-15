@@ -8,13 +8,13 @@ PyLearn: a desktop app for learning Python, built with Flet and SQLite. UI strin
 
 ## Commands
 
-Run everything from the project root: `base.users`, `parts/tests.module1` and the icon paths are relative to the working directory.
+Run everything from the project root: `base.users`, `components/tests.module1` and the icon paths are relative to the working directory.
 
 ```bash
 pip install -r requirements.txt   # flet 0.25.2 and romanify, see the version note below
 python3 main.py              # run the app
 python3 basecheck.py         # print all quiz questions (despite the name, not the users DB)
-cd parts && python3 test_manager.py   # manual smoke check of random question selection
+cd components && python3 test_manager.py   # manual smoke check of random question selection
 ```
 
 There is no build step, linter or test suite.
@@ -27,7 +27,7 @@ There is no build step, linter or test suite.
 
 ### Navigation
 
-There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `Navigator.show_main` enlarges it to 1200×800 and the logout button (`Navigator.logout`) shrinks it back. Theme and window sizes shared helpers live in `parts/window.py`. Window size and resizability change only through `set_login_window` (fixed size; called from `main.py` and logout) and `set_main_window` (resizable; called after login) in `parts/window.py`; screens must not set them directly. The login window is locked with min/max size, not `window.resizable`: in Flet 0.25.2 `resizable=False` also stops later resizing from code. All buttons are `parts/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.ElevatedButton`. Login, registration, the main menu and the module picker are MVP screens built by `Navigator`; the lessons and quiz still call each other directly:
+There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `Navigator.show_main` enlarges it to 1200×960 and the logout button (`Navigator.logout`) shrinks it back. Theme and window sizes shared helpers live in `components/window.py`. Window size and resizability change only through `set_login_window` (fixed size; called from `main.py` and logout) and `set_main_window` (resizable; called after login) in `components/window.py`; screens must not set them directly. The login window is locked with min/max size, not `window.resizable`: in Flet 0.25.2 `resizable=False` also stops later resizing from code. All buttons are `components/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.ElevatedButton`. Login, registration, the main menu and the module picker are MVP screens built by `Navigator`; the lessons and quiz still call each other directly:
 
 `main.py` → `Navigator.show_login` (⇄ `show_registration`) → `Navigator.show_main` → `MainView` (side menu) → `Navigator.show_quest` (module picker) → `Module_1.Module_1_Info.InfoPage` (lesson pages 1–5) → `Module_1.Module_1_Tasks.TaskPage` (quiz and code exercise)
 
@@ -46,7 +46,7 @@ These screens follow MVP: `models/user_repository.py` (SQLite, no Flet), `views/
 ### Data
 
 - `base.users`: SQLite table `users`, not in git; created on first login or registration by `UserRepository`. Passwords are plain text and `nickname` is not unique. `module{1,2,3}_progress`, `frames` and `background` are list literals stored as TEXT and read with `ast.literal_eval`.
-- `parts/tests.module1`: SQLite table `tests` (question, three answers, correct answer). `parts/test_manager.TestManager` reads and inserts them. `parts/progress_bar.ProgressBar` renders one progress segment (0 grey, 1 yellow, 2 green).
+- `components/tests.module1`: SQLite table `tests` (question, three answers, correct answer). `components/test_manager.TestManager` reads and inserts them. `components/progress_bar.ProgressBar` renders one progress segment (0 grey, 1 yellow, 2 green).
 
 ## Current state
 

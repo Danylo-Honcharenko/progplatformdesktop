@@ -1,7 +1,7 @@
 # main.py
 import flet as ft
 from navigator import Navigator
-from parts.window import apply_theme, set_login_window
+from components.window import apply_theme, set_login_window
 
 
 def main(page: ft.Page):

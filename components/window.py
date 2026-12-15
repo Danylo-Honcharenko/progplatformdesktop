@@ -5,7 +5,7 @@ import flet as ft
 LOGIN_WIDTH = 400
 LOGIN_HEIGHT = 500
 MAIN_WIDTH = 1200
-MAIN_HEIGHT = 800
+MAIN_HEIGHT = 920
 # Пауза, чтобы окно успело применить предыдущее изменение
 _APPLY_DELAY = 0.3
 

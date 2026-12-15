@@ -1,7 +1,12 @@
 import flet as ft
 
-from parts.button import Button
-from parts.progress_bar import ProgressBar
+from components.button import Button
+from components.progress_bar import create_progress_bar
+
+
+CARD_COLOR = ft.Colors.GREY_100  # как фон бокового меню
+CARD_WIDTH = 350
+CARD_SPACING = 25
 
 
 class QuestView:
@@ -16,47 +21,55 @@ class QuestView:
         chapters_row = ft.Row(
             controls=[self._chapter(c) for c in chapters],
             alignment=ft.MainAxisAlignment.CENTER,
-            spacing=25,
+            spacing=CARD_SPACING,
         )
 
-        to_lobby_button = Button('На главную', on_click=lambda e: self.presenter.on_lobby())
+        # Стиль как у пунктов бокового меню: иконка над подписью, серый фон при наведении
+        to_lobby_button = ft.Container(
+            content=ft.Column(
+                [
+                    ft.Icon(ft.icons.ARROW_BACK, color=ft.Colors.BLACK),
+                    ft.Text('На главную', size=12, weight=ft.FontWeight.W_500),
+                ],
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                spacing=4,
+            ),
+            width=100,
+            padding=ft.padding.symmetric(vertical=8),
+            border_radius=10,
+            on_click=lambda e: self.presenter.on_lobby(),
+            on_hover=self._hover_lobby,
+        )
 
         footer = ft.Container(
             ft.Row(
-                [
-                    ft.Container(
-                        ft.Column(
-                            [
-                                ft.Text('Profile Block', color=ft.Colors.BLACK, size=20),
-                                to_lobby_button,
-                            ]
-                        ),
-                        width=150,
-                        height=100,
-                        bgcolor=ft.Colors.WHITE70,
-                    ),
-                    ft.Container(
-                        ft.Row(self._progress_blocks(progress), spacing=20),
-                        bgcolor=ft.Colors.TRANSPARENT,
-                        margin=ft.margin.only(left=20)
-                    ),
-                ],
-                spacing=20
+                self._progress_blocks(progress),
+                alignment=ft.MainAxisAlignment.CENTER,
+                spacing=CARD_SPACING,
             ),
-            margin=ft.margin.all(20),
-            bgcolor='#d4faf6',
-            padding=20,
-            border=ft.border.all(1, 'Black'),
+            margin=ft.margin.only(top=10, bottom=20),
+            bgcolor=CARD_COLOR,
+            padding=ft.padding.symmetric(vertical=20),
             border_radius=10,
+            width=CARD_WIDTH * 3 + CARD_SPACING * 2 + 10,
         )
 
         self.page.add(ft.Column(
             controls=[
+                ft.Container(to_lobby_button, margin=ft.margin.only(left=20, top=10)),
+                ft.Row(
+                    [ft.Container(ft.Text('Курс Python', size=32, weight=ft.FontWeight.BOLD),
+                                  width=CARD_WIDTH * 3 + CARD_SPACING * 2, alignment=ft.alignment.center)],
+                    alignment=ft.MainAxisAlignment.CENTER,
+                ),
                 chapters_row,
-                ft.Divider(height=24, color=ft.Colors.BLACK),
-                footer
+                ft.Row([footer], alignment=ft.MainAxisAlignment.CENTER),
             ]
         ))
+
+    def _hover_lobby(self, e):
+        e.control.bgcolor = ft.Colors.GREY_200 if e.data == "true" else None
+        e.control.update()
 
     def _chapter(self, chapter):
         controls = [
@@ -68,40 +81,26 @@ class QuestView:
         ]
         if not chapter.enabled:
             controls.append(ft.Text("Недоступно, требуется завершить прошлый модуль", size=14))
-        controls.append(Button("Перейти", text_size=24, padding=20, disabled=not chapter.enabled,
+        controls.append(Button("Перейти", text_size=18, padding=14, width=CARD_WIDTH - 100, disabled=not chapter.enabled,
                                on_click=lambda e, n=chapter.number: self.presenter.on_open_module(n)))
         return ft.Container(
             content=ft.Column(controls, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
             padding=20,
-            margin=ft.margin.only(top=25, left=5 if chapter.enabled else 10),
-            bgcolor='#d4faf6',
-            border=ft.border.all(1, 'Black'),
+            margin=ft.margin.only(top=25),
+            bgcolor=CARD_COLOR,
             border_radius=10,
-            width=350,
+            width=CARD_WIDTH,
             height=500,
         )
 
     def _progress_blocks(self, progress):
-        spacer = lambda: ft.Container(ft.Text(' '), margin=ft.margin.symmetric(0, 20),
-                                      bgcolor=ft.Colors.TRANSPARENT, width=50)
-        blocks = []
-        for i, result in enumerate(progress):
-            if i:
-                blocks.append(spacer())
-            blocks.append(ft.Column([ft.Text(f'Progress {i + 1} Block'), self._progress_bar(result)]))
-        return blocks
-
-    def _progress_bar(self, result):
-        return ft.Container(
-            ft.Row(
-                controls=[
-                    ProgressBar(result[0], 50, 0).create_part(),
-                    ProgressBar(result[1], 0, 0).create_part(),
-                    ProgressBar(result[2], 0, 0).create_part(),
-                    ProgressBar(result[3], 0, 50).create_part(),
-                ],
-                alignment=ft.MainAxisAlignment.CENTER,
-                spacing=2
-            ),
-            bgcolor=ft.Colors.TRANSPARENT,
-        )
+        # Каждый блок той же ширины, что и карточка модуля, и выровнен по её левому краю
+        return [
+            ft.Container(
+                ft.Column([ft.Text('Прогресс'),
+                           create_progress_bar(result, width=CARD_WIDTH - 40)]),
+                width=CARD_WIDTH,
+                padding=ft.padding.only(left=20),
+            )
+            for i, result in enumerate(progress)
+        ]

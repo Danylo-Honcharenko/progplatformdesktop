@@ -1,6 +1,6 @@
 import flet as ft
 
-from parts.button import Button
+from components.button import Button
 from views.dialogs import show_message
 
 

@@ -1,5 +1,5 @@
 import flet as ft
-from parts.button import Button
+from components.button import Button
 import romanify
 from navigator import Navigator
 from Module_1.Module_1_Tasks import *
