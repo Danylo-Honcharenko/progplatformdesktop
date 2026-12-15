@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import Callable
 
 import flet as ft
-import login
 import questline
+from navigator import Navigator
 from parts.window import set_login_window
 
 
@@ -114,7 +114,7 @@ class UserPage:
     def logout(self):
         self.page.clean()
         set_login_window(self.page)
-        login.login_page(self.page)
+        Navigator(self.page).show_login()
 
 
 def start(page: ft.Page, name: str):
