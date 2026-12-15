@@ -12,9 +12,8 @@ class MenuItem:
 
 MENU = [
     MenuItem('profile', 'Профиль', ft.icons.PERSON),
-    MenuItem('achievements', 'Достижения', ft.icons.STAR),
-    MenuItem('shop', 'Магазин', ft.icons.SHOP),
-    MenuItem('quest', 'Прохождение', ft.icons.MAP_ROUNDED),
+    MenuItem('courses', 'Курсы', ft.icons.SCHOOL),
+    MenuItem('settings', 'Настройки', ft.icons.SETTINGS),
 ]
 
 
@@ -25,7 +24,7 @@ class MainView:
         self.selected_index = 0
 
     def build(self):
-        self.page.title = "PyLearn"
+        self.page.title = "ProgPlatfrom Desktop"
 
         # NavigationRail подсвечивает только иконку, поэтому пункты меню свои
         self.menu_buttons = [
@@ -91,4 +90,23 @@ class MainView:
 
     def show_content(self, title: str):
         self.content_area.controls = [ft.Text(title, size=24)]
+        self.page.update()
+
+    def show_courses(self, titles: list):
+        # Небольшие карточки курсов, по нажатию открывается страница курса
+        cards = [
+            ft.Container(
+                content=ft.Text(title, size=22, weight=ft.FontWeight.W_500),
+                alignment=ft.alignment.center,
+                width=200,
+                height=120,
+                bgcolor=ft.Colors.GREY_100,
+                border=ft.border.all(1, ft.Colors.GREY_400),
+                border_radius=12,
+                ink=True,
+                on_click=lambda e, t=title: self.presenter.on_course(t),
+            )
+            for title in titles
+        ]
+        self.content_area.controls = [ft.Text("Курсы", size=24), ft.Row(cards, wrap=True)]
         self.page.update()

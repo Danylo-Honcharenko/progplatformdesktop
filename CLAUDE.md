@@ -50,7 +50,7 @@ These screens follow MVP: `models/user_repository.py` (SQLite, no Flet), `views/
 
 ## Current state
 
-Much of the learning loop is not wired up yet: nothing in the app writes progress, modules 2 and 3 are hard-coded as disabled, quiz "Confirm" buttons have no handler, the code input is never evaluated, and the achievements and shop tabs are placeholders.
+Much of the learning loop is not wired up yet: nothing in the app writes progress, modules 2 and 3 are hard-coded as disabled, quiz "Confirm" buttons have no handler, the code input is never evaluated, and the profile and settings tabs are placeholders.
 
 Known defects:
 

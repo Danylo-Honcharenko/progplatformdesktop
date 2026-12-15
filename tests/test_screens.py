@@ -11,9 +11,13 @@ class FakeView:
     def __init__(self):
         self.content = []
         self.built = None
+        self.courses = None
 
     def show_content(self, text):
         self.content.append(text)
+
+    def show_courses(self, titles):
+        self.courses = titles
 
     def build(self, chapters, progress):
         self.built = (chapters, progress)
@@ -58,9 +62,13 @@ class ScreensTest(unittest.TestCase):
     def test_menu(self):
         p = MainPresenter(self.view, self.nav, 'a')
         p.on_menu('profile')
-        p.on_menu('quest')
+        p.on_menu('settings')
+        p.on_menu('courses')
+        self.assertEqual(self.view.courses, ['Python'])
+        self.assertEqual(self.nav.calls, [])
+        p.on_course('Python')
         p.on_logout()
-        self.assertEqual(self.view.content, ["Профиль пользователя: a"])
+        self.assertEqual(self.view.content, ["Профиль", "Настройки"])
         self.assertEqual(self.nav.calls, [('quest', 'a'), ('logout',)])
 
     def test_quest(self):
