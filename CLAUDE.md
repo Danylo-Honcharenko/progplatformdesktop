@@ -11,17 +11,17 @@ PyLearn: a desktop app for learning Python, built with Flet and SQLite. UI strin
 Run everything from the project root: `base.users`, `parts/tests.module1` and the icon paths are relative to the working directory.
 
 ```bash
-pip install 'flet[all]==0.25.2' romanify   # see the version note below
+pip install -r requirements.txt   # flet 0.25.2 and romanify, see the version note below
 python3 main.py              # run the app
 python3 basecheck.py         # print all quiz questions (despite the name, not the users DB)
 cd parts && python3 test_manager.py   # manual smoke check of random question selection
 ```
 
-There is no build step, linter or test suite, and no requirements file.
+There is no build step, linter or test suite.
 
 **`test.py` is not a test.** It runs `DROP TABLE users` on `base.users` as soon as it is executed or imported. Never run it, including through test discovery.
 
-**Flet version** is not pinned. The code uses a late-2024 pre-1.0 API (`ft.colors`, `ft.icons`, `ft.ImageFit`, `ft.app`, `page.dialog = ...`), so current Flet releases are unlikely to run it. With 0.25.2 the app's modules import cleanly on Python 3.9 (GUI not exercised); the IDE config names Python 3.12.
+**Flet version** is pinned to 0.25.2 in `requirements.txt`. The code uses a late-2024 pre-1.0 API (`ft.colors`, `ft.icons`, `ft.ImageFit`, `ft.app`, `page.dialog = ...`), so current Flet releases are unlikely to run it. With 0.25.2 the app's modules import cleanly on Python 3.9 (GUI not exercised); the IDE config names Python 3.12.
 
 ## Architecture
 
