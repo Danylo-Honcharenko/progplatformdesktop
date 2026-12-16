@@ -1,6 +1,5 @@
 import flet as ft
 from components.button import Button
-import romanify
 from navigator import Navigator
 from Module_1.Module_1_Tasks import *
 
@@ -8,7 +7,6 @@ from Module_1.Module_1_Tasks import *
 class Changer:
     def __init__(self, page: ft.Page, number: int, name: str):
         self.number = number
-        self.roman_number = romanify.romanify(self.number)
         self.page = page
         self.name = name
 
@@ -16,7 +14,7 @@ class Changer:
         if (self.number == 101):
             return ft.Column(
                 controls=[
-                    Button('to Lobby', on_click=lambda e: Navigator(self.page).show_quest(self.name), padding=20),
+                    Button('Назад', on_click=lambda e: Navigator(self.page).show_quest(self.name), padding=20, icon=ft.Icons.ARROW_BACK),
                 ],
                 alignment=ft.MainAxisAlignment.CENTER,
                 horizontal_alignment=ft.CrossAxisAlignment.END,
@@ -24,16 +22,22 @@ class Changer:
         elif (self.number == 111):
             return ft.Column(
                 controls=[
-                    Button('to Exercise', on_click=lambda e: TaskPage(self.page, self.name, selected_index=0), text_size=24, padding=20),
+                    Button('Тест', on_click=lambda e: TaskPage(self.page, self.name, selected_index=0), padding=20),
                 ],
                 alignment=ft.MainAxisAlignment.CENTER,
                 horizontal_alignment=ft.CrossAxisAlignment.END
             )
         else:
+            page_button = Button(f'{self.number}', on_click=lambda e: InfoPage(self.page, self.name, selected_index=self.number), text_size=24, padding=0, width=50, height=50)
+            # Чуть темнее фона блока (GREY_100), текст тёмный
+            page_button.style.color = {ft.ControlState.DEFAULT: ft.Colors.BLACK_87}
+            page_button.style.bgcolor = {
+                ft.ControlState.HOVERED: ft.Colors.GREY_400,
+                ft.ControlState.DEFAULT: ft.Colors.GREY_300,
+            }
             return ft.Column(
                 controls=[
-                    Button(f'{self.roman_number}', on_click=lambda e: InfoPage(self.page, self.name, selected_index=self.number), text_size=24, padding=0, width=50, height=50),
-                    ft.Text(f'Страница {self.number}', size=12)  # Текст под кнопкой
+                    page_button
                 ],
                 alignment=ft.MainAxisAlignment.CENTER,
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER
@@ -56,23 +60,23 @@ class InfoPage:
             content=ft.Row(
                 controls=[
                     Changer(self.page, 101, name=self.name).create_changer(),
-                    Changer(self.page, 1, name=self.name).create_changer(),
-                    Changer(self.page, 2, name=self.name).create_changer(),
-                    Changer(self.page, 3, name=self.name).create_changer(),
-                    Changer(self.page, 4, name=self.name).create_changer(),
-                    Changer(self.page, 5, name=self.name).create_changer(),
+                    ft.Row(
+                        controls=[Changer(self.page, n, name=self.name).create_changer() for n in range(1, 6)],
+                        alignment=ft.MainAxisAlignment.CENTER,
+                    ),
                     Changer(self.page, 111, name=self.name).create_changer(),
                 ],
-                alignment=ft.MainAxisAlignment.CENTER
+                alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
             ),
-            bgcolor=ft.Colors.BLUE_50,
+            bgcolor=ft.Colors.GREY_100,
             border_radius=10,
             padding=20,
         )
 
         doc_container = ft.Container(
             content=self.get_content(),
-            bgcolor=ft.Colors.BLUE_50,
+            bgcolor=ft.Colors.GREY_100,
             border_radius=10,
             expand=True,
             width=self.page.width,
@@ -82,7 +86,6 @@ class InfoPage:
         content = ft.Column(
             [
                 doc_container,
-                ft.Divider(height=24, color='Black'),
                 nav_container
             ],
             expand=True,

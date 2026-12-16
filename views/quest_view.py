@@ -79,9 +79,7 @@ class QuestView:
             ft.Text(chapter.description, size=18, text_align=ft.Alignment.CENTER),
             ft.Container(expand=True),
         ]
-        if not chapter.enabled:
-            controls.append(ft.Text("Недоступно, требуется завершить прошлый модуль", size=14))
-        controls.append(Button("Перейти", text_size=18, padding=14, width=CARD_WIDTH - 100, disabled=not chapter.enabled,
+        controls.append(Button("Перейти", text_size=18, padding=14, width=CARD_WIDTH - 100,
                                on_click=lambda e, n=chapter.number: self.presenter.on_open_module(n)))
         return ft.Container(
             content=ft.Column(controls, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
