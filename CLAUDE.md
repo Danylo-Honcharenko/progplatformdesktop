@@ -11,13 +11,14 @@ PyLearn: a desktop app for learning Python, built with Flet and SQLite. UI strin
 Run everything from the project root: `base.users`, `components/tests.module1` and the icon paths are relative to the working directory.
 
 ```bash
-pip install -r requirements.txt   # flet 1.1.4 and romanify, see the version note below
+pip install -r requirements.txt   # flet 1.1.4, romanify and pytest, see the version note below
 python3 main.py              # run the app
+python3 -m pytest tests     # unit tests (pytest)
 python3 basecheck.py         # print all quiz questions (despite the name, not the users DB)
 cd components && python3 test_manager.py   # manual smoke check of random question selection
 ```
 
-There is no build step, linter or test suite.
+There is no build step or linter. Unit tests are in `tests/` (pytest).
 
 **`test.py` is not a test.** It runs `DROP TABLE users` on `base.users` as soon as it is executed or imported. Never run it, including through test discovery.
 
@@ -37,7 +38,7 @@ In `Module_1_Info.Changer`, `number` selects the button type: 1–5 are lesson p
 
 ### MVP (login, registration, main menu, module picker)
 
-These screens follow MVP: `models/user_repository.py` (SQLite, no Flet), `views/` (Flet controls only), `presenters/` (logic, talks to the view through `show_message` and to `navigator.py` for screen changes). `Navigator` builds a view, presenter and repository for each screen. `Module_1_Info` and `Module_1_Tasks` are not migrated yet and return to the module picker through `Navigator`. Tests: `python3 -m unittest discover -s tests -t .` (presenters with fake views, repository on a temp DB).
+These screens follow MVP: `models/user_repository.py` (SQLite, no Flet), `views/` (Flet controls only), `presenters/` (logic, talks to the view through `show_message` and to `navigator.py` for screen changes). `Navigator` builds a view, presenter and repository for each screen. `Module_1_Info` and `Module_1_Tasks` are not migrated yet and return to the module picker through `Navigator`. Tests use pytest: `python3 -m pytest tests` (presenters with fake views, repository on a temp DB via `tmp_path`; shared fakes and fixtures are in `tests/conftest.py`).
 
 ### Imports
 
