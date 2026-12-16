@@ -27,7 +27,7 @@ class TaskPage:
             result = ast.literal_eval(cur.fetchone()[0])
             db_user.commit()
             db_user.close()
-            return ft.Container(create_progress_bar(result), margin=ft.margin.only(left=370))
+            return ft.Container(create_progress_bar(result), margin=ft.Margin.only(left=370))
 
         task_text = ft.Column(
             controls=[
@@ -70,7 +70,7 @@ class TaskPage:
                     ),
                     padding=20,
                     bgcolor=ft.Colors.AMBER_50,
-                    border=ft.border.all(1, ft.Colors.AMBER_200),
+                    border=ft.Border.all(1, ft.Colors.AMBER_200),
                     border_radius=10,
                     width=350,
                     height=250
@@ -118,7 +118,7 @@ class TaskPage:
                 [
                     ft.Container(
                         content=Button('10', on_click=lambda e: print('1'), text_size=24, padding=0, width=50, height=50),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         width=50,
                         height=50,
                         bgcolor=ft.Colors.TRANSPARENT
@@ -129,27 +129,27 @@ class TaskPage:
                         width=50,
                         height=50,
                         bgcolor=ft.Colors.TRANSPARENT,
-                        margin=ft.margin.only(left=300),
+                        margin=ft.Margin.only(left=300),
                     ),
                     ft.Container(
                         content=Button('10', on_click=lambda e: print('1'), text_size=24, padding=0, width=50, height=50),
                         width=50,
                         height=50,
                         bgcolor=ft.Colors.TRANSPARENT,
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                     )
                 ],
             ),
             bgcolor=ft.Colors.WHITE,
             height=100,
             padding=20,
-            margin=ft.margin.only(top=20,left=20,right=20),
+            margin=ft.Margin.only(top=20,left=20,right=20),
             border_radius=10
         )
 
         full_page = ft.Column(
             controls=[
-                ft.Container(content=test_container(), expand=True, bgcolor=ft.Colors.WHITE, height=550, padding=20, margin=ft.margin.all(10),
+                ft.Container(content=test_container(), expand=True, bgcolor=ft.Colors.WHITE, height=550, padding=20, margin=ft.Margin.all(10),
                              border_radius=10),
                 ft.Divider(height=24, color=ft.Colors.BLACK),
                 footer

@@ -11,9 +11,9 @@ class MenuItem:
 
 
 MENU = [
-    MenuItem('profile', 'Профиль', ft.icons.PERSON),
-    MenuItem('courses', 'Курсы', ft.icons.SCHOOL),
-    MenuItem('settings', 'Настройки', ft.icons.SETTINGS),
+    MenuItem('profile', 'Профиль', ft.Icons.PERSON),
+    MenuItem('courses', 'Курсы', ft.Icons.SCHOOL),
+    MenuItem('settings', 'Настройки', ft.Icons.SETTINGS),
 ]
 
 
@@ -33,7 +33,7 @@ class MainView:
         ]
         # Выход выглядит как пункт меню, но стоит отдельно внизу и не выбирается
         logout_button = self._menu_button(
-            MenuItem('logout', 'Выйти', ft.icons.LOGOUT),
+            MenuItem('logout', 'Выйти', ft.Icons.LOGOUT),
             lambda e: self.presenter.on_logout(),
         )
 
@@ -47,7 +47,7 @@ class MainView:
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
             ),
             width=110,
-            padding=ft.padding.symmetric(vertical=10),
+            padding=ft.Padding.symmetric(vertical=10),
             bgcolor=ft.Colors.GREY_100,
             border_radius=10,
         )
@@ -69,7 +69,7 @@ class MainView:
                 spacing=4,
             ),
             width=100,
-            padding=ft.padding.symmetric(vertical=8),
+            padding=ft.Padding.symmetric(vertical=8),
             border_radius=10,
             on_click=on_click,
             on_hover=self._hover,
@@ -97,11 +97,11 @@ class MainView:
         cards = [
             ft.Container(
                 content=ft.Text(title, size=22, weight=ft.FontWeight.W_500),
-                alignment=ft.alignment.center,
+                alignment=ft.Alignment.CENTER,
                 width=200,
                 height=120,
                 bgcolor=ft.Colors.GREY_100,
-                border=ft.border.all(1, ft.Colors.GREY_400),
+                border=ft.Border.all(1, ft.Colors.GREY_400),
                 border_radius=12,
                 ink=True,
                 on_click=lambda e, t=title: self.presenter.on_course(t),

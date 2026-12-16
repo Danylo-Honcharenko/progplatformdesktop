@@ -28,14 +28,14 @@ class QuestView:
         to_lobby_button = ft.Container(
             content=ft.Column(
                 [
-                    ft.Icon(ft.icons.ARROW_BACK, color=ft.Colors.BLACK),
+                    ft.Icon(ft.Icons.ARROW_BACK, color=ft.Colors.BLACK),
                     ft.Text('На главную', size=12, weight=ft.FontWeight.W_500),
                 ],
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 spacing=4,
             ),
             width=100,
-            padding=ft.padding.symmetric(vertical=8),
+            padding=ft.Padding.symmetric(vertical=8),
             border_radius=10,
             on_click=lambda e: self.presenter.on_lobby(),
             on_hover=self._hover_lobby,
@@ -47,19 +47,19 @@ class QuestView:
                 alignment=ft.MainAxisAlignment.CENTER,
                 spacing=CARD_SPACING,
             ),
-            margin=ft.margin.only(top=10, bottom=20),
+            margin=ft.Margin.only(top=10, bottom=20),
             bgcolor=CARD_COLOR,
-            padding=ft.padding.symmetric(vertical=20),
+            padding=ft.Padding.symmetric(vertical=20),
             border_radius=10,
             width=CARD_WIDTH * 3 + CARD_SPACING * 2 + 10,
         )
 
         self.page.add(ft.Column(
             controls=[
-                ft.Container(to_lobby_button, margin=ft.margin.only(left=20, top=10)),
+                ft.Container(to_lobby_button, margin=ft.Margin.only(left=20, top=10)),
                 ft.Row(
                     [ft.Container(ft.Text('Курс Python', size=32, weight=ft.FontWeight.BOLD),
-                                  width=CARD_WIDTH * 3 + CARD_SPACING * 2, alignment=ft.alignment.center)],
+                                  width=CARD_WIDTH * 3 + CARD_SPACING * 2, alignment=ft.Alignment.CENTER)],
                     alignment=ft.MainAxisAlignment.CENTER,
                 ),
                 chapters_row,
@@ -76,7 +76,7 @@ class QuestView:
             ft.Text(chapter.title, size=24, weight=ft.FontWeight.BOLD),
             ft.Divider(color='black', height=24),
             ft.Container(expand=True),
-            ft.Text(chapter.description, size=18, text_align=ft.alignment.center),
+            ft.Text(chapter.description, size=18, text_align=ft.Alignment.CENTER),
             ft.Container(expand=True),
         ]
         if not chapter.enabled:
@@ -86,7 +86,7 @@ class QuestView:
         return ft.Container(
             content=ft.Column(controls, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
             padding=20,
-            margin=ft.margin.only(top=25),
+            margin=ft.Margin.only(top=25),
             bgcolor=CARD_COLOR,
             border_radius=10,
             width=CARD_WIDTH,
@@ -100,7 +100,7 @@ class QuestView:
                 ft.Column([ft.Text('Прогресс'),
                            create_progress_bar(result, width=CARD_WIDTH - 40)]),
                 width=CARD_WIDTH,
-                padding=ft.padding.only(left=20),
+                padding=ft.Padding.only(left=20),
             )
             for i, result in enumerate(progress)
         ]

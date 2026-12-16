@@ -11,7 +11,7 @@ PyLearn: a desktop app for learning Python, built with Flet and SQLite. UI strin
 Run everything from the project root: `base.users`, `components/tests.module1` and the icon paths are relative to the working directory.
 
 ```bash
-pip install -r requirements.txt   # flet 0.25.2 and romanify, see the version note below
+pip install -r requirements.txt   # flet 1.1.4 and romanify, see the version note below
 python3 main.py              # run the app
 python3 basecheck.py         # print all quiz questions (despite the name, not the users DB)
 cd components && python3 test_manager.py   # manual smoke check of random question selection
@@ -21,13 +21,13 @@ There is no build step, linter or test suite.
 
 **`test.py` is not a test.** It runs `DROP TABLE users` on `base.users` as soon as it is executed or imported. Never run it, including through test discovery.
 
-**Flet version** is pinned to 0.25.2 in `requirements.txt`. The code uses a late-2024 pre-1.0 API (`ft.colors`, `ft.icons`, `ft.ImageFit`, `ft.app`, `page.dialog = ...`), so current Flet releases are unlikely to run it. With 0.25.2 the app's modules import cleanly on Python 3.9 (GUI not exercised); the IDE config names Python 3.12.
+**Flet version** is pinned to 1.1.4 in `requirements.txt`, run on Python 3.15. The code uses the 1.x API: `ft.run`, `ft.Button` (content=, not text=), `ft.Icons`, `ft.Colors.BLACK_38`, `ft.Alignment.CENTER`, `ft.Margin/Padding/Border.*`, `page.show_dialog(...)`. The old lowercase helpers (`ft.margin.only`, `ft.alignment.center`, `ft.icons`) and `ft.ElevatedButton` no longer exist. Event updates of the window only apply from the Flet event loop, not from a plain thread.
 
 ## Architecture
 
 ### Navigation
 
-There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `Navigator.show_main` enlarges it to 1200×960 and the logout button (`Navigator.logout`) shrinks it back. Theme and window sizes shared helpers live in `components/window.py`. Window size and resizability change only through `set_login_window` (fixed size; called from `main.py` and logout) and `set_main_window` (resizable; called after login) in `components/window.py`; screens must not set them directly. The login window is locked with min/max size, not `window.resizable`: in Flet 0.25.2 `resizable=False` also stops later resizing from code. All buttons are `components/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.ElevatedButton`. Login, registration, the main menu and the module picker are MVP screens built by `Navigator`; the lessons and quiz still call each other directly:
+There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `Navigator.show_main` enlarges it to 1200×920 and the logout button (`Navigator.logout`) shrinks it back. Theme and window sizes shared helpers live in `components/window.py`. Window size and resizability change only through `set_login_window` (fixed size; called from `main.py` and logout) and `set_main_window` (resizable; called after login) in `components/window.py`; screens must not set them directly. The login window is locked with min/max size, not `window.resizable`: `resizable=False` also stops later resizing from code (checked on 0.25.2 and 1.1.4). The window code is async (`page.run_task`, `await window.center()`). All buttons are `components/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.Button` directly. Login, registration, the main menu and the module picker are MVP screens built by `Navigator`; the lessons and quiz still call each other directly:
 
 `main.py` → `Navigator.show_login` (⇄ `show_registration`) → `Navigator.show_main` → `MainView` (side menu) → `Navigator.show_quest` (module picker) → `Module_1.Module_1_Info.InfoPage` (lesson pages 1–5) → `Module_1.Module_1_Tasks.TaskPage` (quiz and code exercise)
 
@@ -55,4 +55,3 @@ Much of the learning loop is not wired up yet: nothing in the app writes progres
 Known defects:
 
 - `TestManager.get_task` draws from `range(1, len(rows))`, so the last question is never picked, and it assumes ids are contiguous from 1.
-- Window locking on macOS with Flet 0.25.2 (`resizable`, `maximizable`): see `doc/known-issues.md`.

@@ -40,5 +40,5 @@ class RegistrationView:
             alignment=ft.MainAxisAlignment.CENTER,
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         )
-        self.page.add(ft.Container(content=form, alignment=ft.alignment.center,
+        self.page.add(ft.Container(content=form, alignment=ft.Alignment.CENTER,
                                    padding=ft.Padding(top=20, left=0, right=0, bottom=0)))

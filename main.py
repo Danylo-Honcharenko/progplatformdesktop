@@ -10,4 +10,4 @@ def main(page: ft.Page):
     Navigator(page).show_login()
 
 # Запуск приложения
-ft.app(target=main)
+ft.run(main)

@@ -119,10 +119,10 @@ class InfoPage:
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(20),
+                        margin=ft.Margin.all(20),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                     ft.Text(f"Вот как на Python можно легко вывести текст на экран.", size=16)
                 ],
@@ -162,10 +162,10 @@ class InfoPage:
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(10),
+                        margin=ft.Margin.all(10),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                 ],
             )
@@ -190,11 +190,11 @@ class InfoPage:
                                 ft.Text('• Не правильно: 1переменная, @значение', size=16),
                             ],
                         ),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
                     ft.Container(
                         content=ft.Column(
@@ -206,11 +206,11 @@ class InfoPage:
                                 ft.Text('• Не правильно: скорость-машины, x@', size=16),
                             ],
                         ),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
                     ft.Container(
                         content=ft.Column(
@@ -220,11 +220,11 @@ class InfoPage:
                                 ft.Text('• переменная и Переменная — это разные переменные', size=16),
                             ],
                         ),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
                     ft.Container(
                         content=ft.Column(
@@ -237,11 +237,11 @@ class InfoPage:
                                 ft.Text('• Неправильно: for = 10, class = "Пример"', size=16),
                             ],
                         ),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
                     ft.Text(f'Рекомендации по стилю (рекомендуемые)', size=20, weight=ft.FontWeight.BOLD),
                     ft.Text(
@@ -258,11 +258,11 @@ class InfoPage:
                                 ft.Text('• Плохо: x, y, data1 (если это не временные переменные)', size=16),
                             ],
                         ),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
                     ft.Container(
                         content=ft.Column(
@@ -275,11 +275,11 @@ class InfoPage:
                                 ft.Text('• Плохо: имяПользователя, максСкорость', size=16),
                             ],
                         ),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
                     ft.Container(
                         content=ft.Column(
@@ -292,11 +292,11 @@ class InfoPage:
                                 ft.Text('• Неправильно: __моя_переменная__', size=16),
                             ],
                         ),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
                     ft.Container(
                         content=ft.Column(
@@ -310,11 +310,11 @@ class InfoPage:
                                 ft.Text('• Плохо: скорость_движения_автомобиля_по_городу_в_километрах_в_час', size=16),
                             ],
                         ),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
                     ft.Container(
                         content=ft.Column(
@@ -328,11 +328,11 @@ class InfoPage:
                                 ft.Text('• Плохо: имя_пользователя, макс_скорость', size=16),
                             ],
                         ),
-                        margin=ft.margin.only(left=10),
+                        margin=ft.Margin.only(left=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
                 ],
                 scroll=ft.ScrollMode.ALWAYS
@@ -361,10 +361,10 @@ class InfoPage:
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(10),
+                        margin=ft.Margin.all(10),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                     ft.Text(
                         f'Числа с плавающей точкой (float): Используются для хранения чисел с дробной частью, таких как вес или рост.',
@@ -381,10 +381,10 @@ class InfoPage:
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(10),
+                        margin=ft.Margin.all(10),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                     ft.Text(
                         f"""Строки (str): Хранят текстовую информацию. Строки заключаются в одинарные (') или двойные (") кавычки.""",
@@ -401,10 +401,10 @@ class InfoPage:
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(10),
+                        margin=ft.Margin.all(10),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                     ft.Text(
                         f'Логические значения (bool): Используются для проверки условий и могут быть только двух значений: True (истина) или False (ложь).',
@@ -421,10 +421,10 @@ class InfoPage:
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(10),
+                        margin=ft.Margin.all(10),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                     ft.Text(
                         f'Узнаём тип данных переменной:',
@@ -460,7 +460,7 @@ class InfoPage:
                                         ft.Text('(', size=16, color=ft.Colors.WHITE),
                                         ft.Text('type', size=16, color=ft.Colors.BLUE_200),
                                         ft.Text('( number ) )', size=16, color=ft.Colors.WHITE),
-                                        ft.Text("   <class 'int'>", size=16, color=ft.Colors.WHITE70),
+                                        ft.Text("   <class 'int'>", size=16, color=ft.Colors.WHITE_70),
                                     ],
                                     spacing=2
                                 ),
@@ -470,7 +470,7 @@ class InfoPage:
                                         ft.Text('(', size=16, color=ft.Colors.WHITE),
                                         ft.Text('type', size=16, color=ft.Colors.BLUE_200),
                                         ft.Text('( name ) )', size=16, color=ft.Colors.WHITE),
-                                        ft.Text("   <class 'str'>", size=16, color=ft.Colors.WHITE70),
+                                        ft.Text("   <class 'str'>", size=16, color=ft.Colors.WHITE_70),
                                     ],
                                     spacing=2
                                 ),
@@ -480,17 +480,17 @@ class InfoPage:
                                         ft.Text('(', size=16, color=ft.Colors.WHITE),
                                         ft.Text('type', size=16, color=ft.Colors.BLUE_200),
                                         ft.Text('( is_day ) )', size=16, color=ft.Colors.WHITE),
-                                        ft.Text("   <class 'bool'>", size=16, color=ft.Colors.WHITE70),
+                                        ft.Text("   <class 'bool'>", size=16, color=ft.Colors.WHITE_70),
                                     ],
                                     spacing=2
                                 ),
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(10),
+                        margin=ft.Margin.all(10),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                 ],
                 scroll=ft.ScrollMode.ALWAYS
@@ -521,17 +521,17 @@ class InfoPage:
                                         ft.Text('(', size=16, color=ft.Colors.WHITE),
                                         ft.Text('"Hello,"', size=16, color=ft.Colors.GREEN),
                                         ft.Text(', name )', size=16, color=ft.Colors.WHITE),
-                                        ft.Text("   # Hello, Anna", size=16, color=ft.Colors.WHITE70),
+                                        ft.Text("   # Hello, Anna", size=16, color=ft.Colors.WHITE_70),
                                     ],
                                     spacing=2
                                 ),
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(20),
+                        margin=ft.Margin.all(20),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                     ft.Text('Ввод данных.',
                             size=20, weight=ft.FontWeight.BOLD),
@@ -563,10 +563,10 @@ class InfoPage:
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(20),
+                        margin=ft.Margin.all(20),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                     ft.Text(
                         'Чтобы преобразовать введённое число в целое, используйте int():',
@@ -598,10 +598,10 @@ class InfoPage:
                             ]
                         ),
                         padding=10,
-                        margin=ft.margin.all(20),
+                        margin=ft.Margin.all(20),
                         border_radius=10,
-                        bgcolor=ft.Colors.BLACK87,
-                        border=ft.border.all(2, ft.Colors.GREEN_200),
+                        bgcolor=ft.Colors.BLACK_87,
+                        border=ft.Border.all(2, ft.Colors.GREEN_200),
                     ),
                     ft.Text(
                         'Можно использовать преобразование и в другие типы данных, используя похожую на int() функцию, используя вместо int желаемый тип данных, например: str(), float()',
@@ -640,17 +640,17 @@ class InfoPage:
                                                 [
                                                     ft.Text('result =', size=16, color=ft.Colors.WHITE),
                                                     ft.Text('a + b', size=16, color=ft.Colors.LIGHT_BLUE),
-                                                    ft.Text("   # 8", size=16, color=ft.Colors.WHITE70),
+                                                    ft.Text("   # 8", size=16, color=ft.Colors.WHITE_70),
                                                 ],
                                                 spacing=2
                                             ),
                                         ]
                                     ),
                                     padding=10,
-                                    margin=ft.margin.all(10),
+                                    margin=ft.Margin.all(10),
                                     border_radius=10,
-                                    bgcolor=ft.Colors.BLACK87,
-                                    border=ft.border.all(2, ft.Colors.GREEN_200),
+                                    bgcolor=ft.Colors.BLACK_87,
+                                    border=ft.Border.all(2, ft.Colors.GREEN_200),
                                 ),
                                 ft.Text(
                                     '• Вычетание (-):',
@@ -676,17 +676,17 @@ class InfoPage:
                                                 [
                                                     ft.Text('result =', size=16, color=ft.Colors.WHITE),
                                                     ft.Text('a - b', size=16, color=ft.Colors.LIGHT_BLUE),
-                                                    ft.Text("   # 2", size=16, color=ft.Colors.WHITE70),
+                                                    ft.Text("   # 2", size=16, color=ft.Colors.WHITE_70),
                                                 ],
                                                 spacing=2
                                             ),
                                         ]
                                     ),
                                     padding=10,
-                                    margin=ft.margin.all(10),
+                                    margin=ft.Margin.all(10),
                                     border_radius=10,
-                                    bgcolor=ft.Colors.BLACK87,
-                                    border=ft.border.all(2, ft.Colors.GREEN_200),
+                                    bgcolor=ft.Colors.BLACK_87,
+                                    border=ft.Border.all(2, ft.Colors.GREEN_200),
                                 ),
                                 ft.Text(
                                     '• Умножение (*):',
@@ -712,17 +712,17 @@ class InfoPage:
                                                 [
                                                     ft.Text('result =', size=16, color=ft.Colors.WHITE),
                                                     ft.Text('a * b', size=16, color=ft.Colors.LIGHT_BLUE),
-                                                    ft.Text("   # 15", size=16, color=ft.Colors.WHITE70),
+                                                    ft.Text("   # 15", size=16, color=ft.Colors.WHITE_70),
                                                 ],
                                                 spacing=2
                                             ),
                                         ]
                                     ),
                                     padding=10,
-                                    margin=ft.margin.all(10),
+                                    margin=ft.Margin.all(10),
                                     border_radius=10,
-                                    bgcolor=ft.Colors.BLACK87,
-                                    border=ft.border.all(2, ft.Colors.GREEN_200),
+                                    bgcolor=ft.Colors.BLACK_87,
+                                    border=ft.Border.all(2, ft.Colors.GREEN_200),
                                 ),
                                 ft.Text(
                                     '• Деление (/):',
@@ -748,17 +748,17 @@ class InfoPage:
                                                 [
                                                     ft.Text('result =', size=16, color=ft.Colors.WHITE),
                                                     ft.Text('a / b', size=16, color=ft.Colors.LIGHT_BLUE),
-                                                    ft.Text("   # 2.5", size=16, color=ft.Colors.WHITE70),
+                                                    ft.Text("   # 2.5", size=16, color=ft.Colors.WHITE_70),
                                                 ],
                                                 spacing=2
                                             ),
                                         ]
                                     ),
                                     padding=10,
-                                    margin=ft.margin.all(10),
+                                    margin=ft.Margin.all(10),
                                     border_radius=10,
-                                    bgcolor=ft.Colors.BLACK87,
-                                    border=ft.border.all(2, ft.Colors.GREEN_200),
+                                    bgcolor=ft.Colors.BLACK_87,
+                                    border=ft.Border.all(2, ft.Colors.GREEN_200),
                                 ),
                                 ft.Text(
                                     '• Остаток от деления (%):',
@@ -784,17 +784,17 @@ class InfoPage:
                                                 [
                                                     ft.Text('result =', size=16, color=ft.Colors.WHITE),
                                                     ft.Text('a % b', size=16, color=ft.Colors.LIGHT_BLUE),
-                                                    ft.Text("   # 1", size=16, color=ft.Colors.WHITE70),
+                                                    ft.Text("   # 1", size=16, color=ft.Colors.WHITE_70),
                                                 ],
                                                 spacing=2
                                             ),
                                         ]
                                     ),
                                     padding=10,
-                                    margin=ft.margin.all(10),
+                                    margin=ft.Margin.all(10),
                                     border_radius=10,
-                                    bgcolor=ft.Colors.BLACK87,
-                                    border=ft.border.all(2, ft.Colors.GREEN_200),
+                                    bgcolor=ft.Colors.BLACK_87,
+                                    border=ft.Border.all(2, ft.Colors.GREEN_200),
                                 ),
                                 ft.Text(
                                     '• Целочисленное деление (//):',
@@ -820,17 +820,17 @@ class InfoPage:
                                                 [
                                                     ft.Text('result =', size=16, color=ft.Colors.WHITE),
                                                     ft.Text('a // b', size=16, color=ft.Colors.LIGHT_BLUE),
-                                                    ft.Text("   # 2", size=16, color=ft.Colors.WHITE70),
+                                                    ft.Text("   # 2", size=16, color=ft.Colors.WHITE_70),
                                                 ],
                                                 spacing=2
                                             ),
                                         ]
                                     ),
                                     padding=10,
-                                    margin=ft.margin.all(10),
+                                    margin=ft.Margin.all(10),
                                     border_radius=10,
-                                    bgcolor=ft.Colors.BLACK87,
-                                    border=ft.border.all(2, ft.Colors.GREEN_200),
+                                    bgcolor=ft.Colors.BLACK_87,
+                                    border=ft.Border.all(2, ft.Colors.GREEN_200),
                                 ),
                                 ft.Text(
                                     '•  Возведение в степень (**):',
@@ -856,25 +856,25 @@ class InfoPage:
                                                 [
                                                     ft.Text('result =', size=16, color=ft.Colors.WHITE),
                                                     ft.Text('a ** b', size=16, color=ft.Colors.LIGHT_BLUE),
-                                                    ft.Text("   # 25", size=16, color=ft.Colors.WHITE70),
+                                                    ft.Text("   # 25", size=16, color=ft.Colors.WHITE_70),
                                                 ],
                                                 spacing=2
                                             ),
                                         ]
                                     ),
                                     padding=10,
-                                    margin=ft.margin.all(10),
+                                    margin=ft.Margin.all(10),
                                     border_radius=10,
-                                    bgcolor=ft.Colors.BLACK87,
-                                    border=ft.border.all(2, ft.Colors.GREEN_200),
+                                    bgcolor=ft.Colors.BLACK_87,
+                                    border=ft.Border.all(2, ft.Colors.GREEN_200),
                                 ),
                             ],
                         ),
-                        margin=ft.margin.only(left=10, right=10),
+                        margin=ft.Margin.only(left=10, right=10),
                         padding=10,
                         border_radius=10,
                         bgcolor=ft.Colors.AMBER_50,
-                        border=ft.border.all(2, ft.Colors.AMBER_200),
+                        border=ft.Border.all(2, ft.Colors.AMBER_200),
                     ),
 
                 ],
