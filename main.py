@@ -1,12 +1,14 @@
 # main.py
 import flet as ft
 from navigator import Navigator
-from components.window import apply_theme, set_login_window
+from components.window import apply_theme
 
 
-def main(page: ft.Page):
+async def main(page: ft.Page):
     apply_theme(page)
-    set_login_window(page)
+    page.update()
+    # Окно один раз ставим по центру экрана, дальше размер не меняется
+    await page.window.center()
     Navigator(page).show_login()
 
 # Запуск приложения

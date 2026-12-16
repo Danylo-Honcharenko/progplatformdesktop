@@ -1,7 +1,6 @@
 import flet as ft
 
 from models.user_repository import UserRepository
-from components.window import set_login_window, set_main_window
 from presenters.login_presenter import LoginPresenter
 from presenters.main_presenter import MainPresenter
 from presenters.quest_presenter import QuestPresenter
@@ -31,14 +30,8 @@ class Navigator:
         view.presenter = RegistrationPresenter(view, self.users, self)
         view.build()
 
-    def show_main(self, name: str):
-        # После входа: увеличиваем окно и открываем главный экран
-        self.page.clean()
-        set_main_window(self.page)
-        self.show_lobby(name)
-
     def show_lobby(self, name: str):
-        # Главный экран с меню, размер окна не меняется
+        # Главный экран с меню
         self.page.clean()
         view = MainView(self.page)
         view.presenter = MainPresenter(view, self, name)
@@ -58,5 +51,4 @@ class Navigator:
 
     def logout(self):
         self.page.clean()
-        set_login_window(self.page)
         self.show_login()

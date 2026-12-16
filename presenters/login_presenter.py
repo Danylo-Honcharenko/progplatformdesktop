@@ -9,7 +9,7 @@ class LoginPresenter:
         if user is None:
             self.view.show_message("Ошибка", "Неверные имя или пароль!")
             return
-        self.navigator.show_main(user)
+        self.navigator.show_lobby(user)
 
     def on_registration(self):
         self.navigator.show_registration()

@@ -19,7 +19,7 @@ class FakeNavigator:
     def __init__(self):
         self.calls = []
 
-    def show_main(self, name):
+    def show_lobby(self, name):
         self.calls.append(('main', name))
 
     def show_registration(self):

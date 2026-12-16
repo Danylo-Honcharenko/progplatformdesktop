@@ -21,15 +21,15 @@ There is no build step, linter or test suite.
 
 **`test.py` is not a test.** It runs `DROP TABLE users` on `base.users` as soon as it is executed or imported. Never run it, including through test discovery.
 
-**Flet version** is pinned to 1.1.4 in `requirements.txt`, run on Python 3.15. The code uses the 1.x API: `ft.run`, `ft.Button` (content=, not text=), `ft.Icons`, `ft.Colors.BLACK_38`, `ft.Alignment.CENTER`, `ft.Margin/Padding/Border.*`, `page.show_dialog(...)`. The old lowercase helpers (`ft.margin.only`, `ft.alignment.center`, `ft.icons`) and `ft.ElevatedButton` no longer exist. Event updates of the window only apply from the Flet event loop, not from a plain thread.
+**Flet version** is pinned to 1.1.4 in `requirements.txt`, run on Python 3.15. The code uses the 1.x API: `ft.run`, `ft.Button` (content=, not text=), `ft.Icons`, `ft.Colors.BLACK_38`, `ft.Alignment.CENTER`, `ft.Margin/Padding/Border.*`, `page.show_dialog(...)`. The old lowercase helpers (`ft.margin.only`, `ft.alignment.center`, `ft.icons`) and `ft.ElevatedButton` no longer exist. Window updates only apply from the Flet event loop (async code), not from a plain thread; `window.center()` is a coroutine.
 
 ## Architecture
 
 ### Navigation
 
-There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window: it starts at 400×500 for login/registration and `Navigator.show_main` enlarges it to 1200×920 and the logout button (`Navigator.logout`) shrinks it back. Theme and window sizes shared helpers live in `components/window.py`. Window size and resizability change only through `set_login_window` (fixed size; called from `main.py` and logout) and `set_main_window` (resizable; called after login) in `components/window.py`; screens must not set them directly. The login window is locked with min/max size, not `window.resizable`: `resizable=False` also stops later resizing from code (checked on 0.25.2 and 1.1.4). The window code is async (`page.run_task`, `await window.center()`). All buttons are `components/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.Button` directly. Login, registration, the main menu and the module picker are MVP screens built by `Navigator`; the lessons and quiz still call each other directly:
+There is no router. Each screen is a function or class that clears `page`, and adds its controls. Theme and window background (white) are set once in `main.py`. There is one OS window of fixed starting size 1200×920, centered once in `main.py`; no screen changes its size (login and registration are forms centered in that window). Theme and window size live in `components/window.py` (`apply_theme`). Flet 1.x has no API for several windows, and `resizable=False` stops later resizing from code, so do not bring back size switching. All buttons are `components/button.Button` (one shared style; size via `text_size` and `padding`), not `ft.Button` directly. Login, registration, the main menu and the module picker are MVP screens built by `Navigator`; the lessons and quiz still call each other directly:
 
-`main.py` → `Navigator.show_login` (⇄ `show_registration`) → `Navigator.show_main` → `MainView` (side menu) → `Navigator.show_quest` (module picker) → `Module_1.Module_1_Info.InfoPage` (lesson pages 1–5) → `Module_1.Module_1_Tasks.TaskPage` (quiz and code exercise)
+`main.py` → `Navigator.show_login` (⇄ `show_registration`) → `Navigator.show_lobby` → `MainView` (side menu) → `Navigator.show_quest` (module picker) → `Module_1.Module_1_Info.InfoPage` (lesson pages 1–5) → `Module_1.Module_1_Tasks.TaskPage` (quiz and code exercise)
 
 The logged-in user is identified only by the `name` string passed from screen to screen.
 
@@ -37,7 +37,7 @@ In `Module_1_Info.Changer`, `number` selects the button type: 1–5 are lesson p
 
 ### MVP (login, registration, main menu, module picker)
 
-These screens follow MVP: `models/user_repository.py` (SQLite, no Flet), `views/` (Flet controls only), `presenters/` (logic, talks to the view through `show_message` and to `navigator.py` for screen changes). `Navigator` builds a view, presenter and repository for each screen. `Navigator.show_lobby` shows the menu without resizing the window; `show_main` resizes first. `Module_1_Info` and `Module_1_Tasks` are not migrated yet and return to the module picker through `Navigator`. Tests: `python3 -m unittest discover -s tests -t .` (presenters with fake views, repository on a temp DB).
+These screens follow MVP: `models/user_repository.py` (SQLite, no Flet), `views/` (Flet controls only), `presenters/` (logic, talks to the view through `show_message` and to `navigator.py` for screen changes). `Navigator` builds a view, presenter and repository for each screen. `Module_1_Info` and `Module_1_Tasks` are not migrated yet and return to the module picker through `Navigator`. Tests: `python3 -m unittest discover -s tests -t .` (presenters with fake views, repository on a temp DB).
 
 ### Imports
 
